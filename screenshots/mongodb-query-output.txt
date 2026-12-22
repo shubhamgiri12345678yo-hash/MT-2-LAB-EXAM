@@ -1,0 +1,239 @@
+=== Setup: insertMany ===
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2aace079a29a775dc66b4e'),
+    '1': ObjectId('6b2aace079a29a775dc66b4f'),
+    '2': ObjectId('6b2aace079a29a775dc66b50'),
+    '3': ObjectId('6b2aace079a29a775dc66b51'),
+    '4': ObjectId('6b2aace079a29a775dc66b52'),
+    '5': ObjectId('6b2aace079a29a775dc66b53')
+  }
+}
+
+=== Q5: New menu item ===
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2aace079a29a775dc66b54')
+}
+All Snacks dishes:
+[
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b4e'),
+    id: 1,
+    name: 'Veg Burger',
+    cuisine: 'Western',
+    category: 'Snacks',
+    price: 90,
+    quantityAvailable: 20
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b4f'),
+    id: 2,
+    name: 'Paneer Wrap',
+    cuisine: 'Indian',
+    category: 'Snacks',
+    price: 120,
+    quantityAvailable: 0
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b54'),
+    id: 7,
+    name: 'Veg Sandwich',
+    cuisine: 'Western',
+    category: 'Snacks',
+    price: 65,
+    quantityAvailable: 30
+  }
+]
+
+=== Q6: Budget search (price 70 to 110 inclusive) ===
+[
+  {
+    name: 'Veg Burger',
+    price: 90
+  },
+  {
+    name: 'Masala Dosa',
+    price: 80
+  },
+  {
+    name: 'Cold Coffee',
+    price: 70
+  },
+  {
+    name: 'Chole Bhature',
+    price: 110
+  }
+]
+
+=== Q7: Available morning items (Breakfast & Beverages, qty > 0, sorted by price asc) ===
+[
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b51'),
+    id: 4,
+    name: 'Idli Sambar',
+    cuisine: 'South Indian',
+    category: 'Breakfast',
+    price: 60,
+    quantityAvailable: 10
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b52'),
+    id: 5,
+    name: 'Cold Coffee',
+    cuisine: 'Cafe',
+    category: 'Beverages',
+    price: 70,
+    quantityAvailable: 25
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b50'),
+    id: 3,
+    name: 'Masala Dosa',
+    cuisine: 'South Indian',
+    category: 'Breakfast',
+    price: 80,
+    quantityAvailable: 15
+  }
+]
+
+=== Q8: Price revision & chef-special tag ===
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 3,
+  modifiedCount: 3,
+  upsertedCount: 0
+}
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Snacks dishes after +10 price revision:
+[
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b4e'),
+    id: 1,
+    name: 'Veg Burger',
+    cuisine: 'Western',
+    category: 'Snacks',
+    price: 100,
+    quantityAvailable: 20
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b4f'),
+    id: 2,
+    name: 'Paneer Wrap',
+    cuisine: 'Indian',
+    category: 'Snacks',
+    price: 130,
+    quantityAvailable: 0
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b54'),
+    id: 7,
+    name: 'Veg Sandwich',
+    cuisine: 'Western',
+    category: 'Snacks',
+    price: 75,
+    quantityAvailable: 30
+  }
+]
+Dish id 3 after adding tag:
+{
+  _id: ObjectId('6b2aace079a29a775dc66b50'),
+  id: 3,
+  name: 'Masala Dosa',
+  cuisine: 'South Indian',
+  category: 'Breakfast',
+  price: 80,
+  quantityAvailable: 15,
+  tags: [
+    'chef-special'
+  ]
+}
+
+=== Q9: End-of-day stock update (bulkWrite) ===
+{
+  acknowledged: true,
+  insertedCount: 1,
+  insertedIds: {
+    '0': ObjectId('6b2aace079a29a775dc66b55')
+  },
+  matchedCount: 1,
+  modifiedCount: 1,
+  deletedCount: 2,
+  upsertedCount: 1,
+  upsertedIds: {
+    '2': ObjectId('6b2aace0acefc6ce1a5f002f')
+  }
+}
+Final dishes collection:
+[
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b4e'),
+    id: 1,
+    name: 'Veg Burger',
+    cuisine: 'Western',
+    category: 'Snacks',
+    price: 100,
+    quantityAvailable: 20
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b50'),
+    id: 3,
+    name: 'Masala Dosa',
+    cuisine: 'South Indian',
+    category: 'Breakfast',
+    price: 80,
+    quantityAvailable: 15,
+    tags: [
+      'chef-special'
+    ]
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b51'),
+    id: 4,
+    name: 'Idli Sambar',
+    cuisine: 'South Indian',
+    category: 'Breakfast',
+    price: 60,
+    quantityAvailable: 10
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b52'),
+    id: 5,
+    name: 'Cold Coffee',
+    cuisine: 'Cafe',
+    category: 'Beverages',
+    price: 70,
+    quantityAvailable: 20
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b54'),
+    id: 7,
+    name: 'Veg Sandwich',
+    cuisine: 'Western',
+    category: 'Snacks',
+    price: 75,
+    quantityAvailable: 30
+  },
+  {
+    _id: ObjectId('6b2aace079a29a775dc66b55'),
+    id: 8,
+    name: 'Samosa',
+    cuisine: 'Indian',
+    category: 'Snacks',
+    price: 30,
+    quantityAvailable: 40
+  },
+  {
+    _id: ObjectId('6b2aace0acefc6ce1a5f002f'),
+    id: 15,
+    price: 99
+  }
+]

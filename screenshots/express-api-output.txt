@@ -1,0 +1,208 @@
+﻿Server started successfully.
+
+--- GET / ---
+Status: 200
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Campus Canteen Ordering Application</title> <style> body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-heigh
+
+--- GET /timings ---
+Status: 200
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>Canteen Timings</title> <style> body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222;
+
+--- GET /dishes ---
+Status: 200
+[
+  {
+    "id": 1,
+    "name": "Veg Burger",
+    "cuisine": "Western",
+    "category": "Snacks",
+    "price": 90,
+    "quantityAvailable": 20
+  },
+  {
+    "id": 2,
+    "name": "Paneer Wrap",
+    "cuisine": "Indian",
+    "category": "Snacks",
+    "price": 120,
+    "quantityAvailable": 0
+  },
+  {
+    "id": 3,
+    "name": "Masala Dosa",
+    "cuisine": "South Indian",
+    "category": "Breakfast",
+    "price": 80,
+    "quantityAvailable": 15
+  }
+]
+
+--- GET /dishes?category=Snacks ---
+Status: 200
+[
+  {
+    "id": 1,
+    "name": "Veg Burger",
+    "cuisine": "Western",
+    "category": "Snacks",
+    "price": 90,
+    "quantityAvailable": 20
+  },
+  {
+    "id": 2,
+    "name": "Paneer Wrap",
+    "cuisine": "Indian",
+    "category": "Snacks",
+    "price": 120,
+    "quantityAvailable": 0
+  }
+]
+
+--- GET /dishes?category=Desserts ---
+Status: 200
+[]
+
+--- GET /dishes/1 ---
+Status: 200
+{
+  "id": 1,
+  "name": "Veg Burger",
+  "cuisine": "Western",
+  "category": "Snacks",
+  "price": 90,
+  "quantityAvailable": 20
+}
+
+--- GET /dishes/999 (not found) ---
+Status: 404
+{
+  "message": "Dish with id 999 not found"
+}
+
+--- POST /dishes (valid) ---
+Status: 201
+{
+  "message": "Dish added successfully",
+  "dish": {
+    "id": 4,
+    "name": "Poha",
+    "cuisine": "Indian",
+    "category": "Breakfast",
+    "price": 40,
+    "quantityAvailable": 18
+  }
+}
+
+--- POST /dishes (missing field) ---
+Status: 400
+{
+  "message": "Missing required field(s): id, name, cuisine, category, price, and quantityAvailable are required"
+}
+
+--- POST /dishes (negative price) ---
+Status: 400
+{
+  "message": "price must be a positive number"
+}
+
+--- POST /dishes (duplicate id) ---
+Status: 409
+{
+  "message": "Dish with id 4 already exists"
+}
+
+--- POST /dishes (quantityAvailable: 0) ---
+Status: 201
+{
+  "message": "Dish added successfully",
+  "dish": {
+    "id": 5,
+    "name": "Cold Coffee",
+    "cuisine": "Cafe",
+    "category": "Beverages",
+    "price": 70,
+    "quantityAvailable": 0
+  }
+}
+
+--- POST /dishes (invalid JSON) ---
+Status: 400
+{
+  "message": "Invalid JSON in request body"
+}
+
+--- PUT /dishes/1 (update without changing id) ---
+Status: 200
+{
+  "message": "Dish updated successfully",
+  "dish": {
+    "id": 1,
+    "name": "Crispy Veg Burger",
+    "cuisine": "Western",
+    "category": "Snacks",
+    "price": 100,
+    "quantityAvailable": 20
+  }
+}
+
+--- PUT /dishes/999 (not found) ---
+Status: 404
+{
+  "message": "Dish with id 999 not found"
+}
+
+--- PUT /dishes/1 (invalid price) ---
+Status: 400
+{
+  "message": "price must be a positive number"
+}
+
+--- DELETE /dishes/1 ---
+Status: 200
+{
+  "message": "Dish deleted successfully",
+  "dish": {
+    "id": 1,
+    "name": "Crispy Veg Burger",
+    "cuisine": "Western",
+    "category": "Snacks",
+    "price": 100,
+    "quantityAvailable": 20
+  }
+}
+
+--- DELETE /dishes/1 (already deleted) ---
+Status: 404
+{
+  "message": "Dish with id 1 not found"
+}
+
+--- GET /does-not-exist (unknown route) ---
+Status: 404
+{
+  "message": "Route not found: GET /does-not-exist"
+}
+
+=== Server Console Logs ===
+Express Server running at http://localhost:5000
+GET /
+GET /timings
+GET /dishes
+GET /dishes?category=Snacks
+GET /dishes?category=Desserts
+GET /dishes/1
+GET /dishes/999
+POST /dishes
+POST /dishes
+POST /dishes
+POST /dishes
+POST /dishes
+POST /dishes
+PUT /dishes/1
+PUT /dishes/999
+PUT /dishes/1
+DELETE /dishes/1
+DELETE /dishes/1
+GET /does-not-exist
+
+ALL EXPRESS API TESTS PASSED!
